@@ -8,6 +8,8 @@ ideal = "ABCDEABCDE"
 
 aux = createPopulation(10, 10, genes)
 generation = 0
+melhorGlobal = ""
+melhorGlobalScore = -1
 
 while generation < 100:
     population = []
@@ -22,6 +24,15 @@ while generation < 100:
             bestScore = indv[1]
             pai1 = indv[0]
 
+    print(f"Geração {generation}")
+    print(f"Melhor individuo: {pai1} {bestScore}")
+
+    if bestScore > melhorGlobalScore:
+        melhorGlobal = pai1
+        melhorGlobalScore = bestScore
+
+    print(f"Melhor Global: {melhorGlobal} {melhorGlobalScore}")
+
     bestScore = -1
     pai2= ""
 
@@ -30,12 +41,11 @@ while generation < 100:
             bestScore = indv[1]
             pai2 = indv[0]
 
-    print(f"Melhor individuo Geração {generation}: {pai1} {fitScore(ideal, pai1)}")
-
     filhos = []
+    filhos.append(pai1)
 
     i = 0
-    while i < len(population):
+    while i < len(population) - 1:
         filho = crossover(pai1, pai2)
         filho = mutation(filho, genes)
         filhos.append(filho)
