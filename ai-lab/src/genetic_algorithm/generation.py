@@ -3,15 +3,20 @@ from fitness import fitScore
 from crossover import crossover
 from mutation import mutation
 
+
+#  DADOS
 genes = ["A", "B", "C", "D", "E"]
 ideal = "ABCDEABCDE"
+mutationRate = 0.1
+genSize = 100
 
-aux = createPopulation(10, 10, genes)
+
 generation = 0
+aux = createPopulation(10, 10, genes)
 melhorGlobal = ""
 melhorGlobalScore = -1
 
-while generation < 100:
+while generation < genSize:
     population = []
     for ind in aux:
         population.append((ind, fitScore(ideal, ind)))
@@ -47,7 +52,7 @@ while generation < 100:
     i = 0
     while i < len(population) - 1:
         filho = crossover(pai1, pai2)
-        filho = mutation(filho, genes)
+        filho = mutation(filho, genes, mutationRate)
         filhos.append(filho)
         i += 1
     
