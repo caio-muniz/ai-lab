@@ -8,11 +8,11 @@ from mutation import mutation
 genes = ["A", "B", "C", "D", "E"]
 ideal = "ABCDEABCDE"
 mutationRate = 0.1
-genSize = 100
+genSize = 60
 
 
 generation = 0
-aux = createPopulation(10, 10, genes)
+aux = createPopulation(5, 10, genes)
 melhorGlobal = ""
 melhorGlobalScore = -1
 
@@ -46,11 +46,15 @@ while generation < genSize:
             bestScore = indv[1]
             pai2 = indv[0]
 
+    if len(pai2) == 0:
+        pai2 = pai1
+
     filhos = []
     filhos.append(pai1)
 
     i = 0
     while i < len(population) - 1:
+        print(len(pai1), len(pai2), pai1, pai2)
         filho = crossover(pai1, pai2)
         filho = mutation(filho, genes, mutationRate)
         filhos.append(filho)
