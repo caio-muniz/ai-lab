@@ -1,12 +1,12 @@
 import random
 
-def createPopulation(genes):
+def createPopulation(popSize, genSize, genes):
     population = []
     i = 0
-    while i < 20:
+    while i < popSize:
         j = 0
         aux = []
-        while j < 10:
+        while j < genSize:
             aux.append(random.choice(genes))
             j+=1
         frase = "".join(aux)
