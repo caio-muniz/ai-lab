@@ -2,17 +2,18 @@ from population import createPopulation
 from fitness import fitScore
 from crossover import crossover
 from mutation import mutation
+from selection import rouletteSelection
 
 
 #  DADOS
 genes = ["A", "B", "C", "D", "E"]
 ideal = "ABCDEABCDE"
 mutationRate = 0.1
-genSize = 60
+genSize = 150
 
 
 generation = 0
-aux = createPopulation(5, 10, genes)
+aux = createPopulation(50, 10, genes)
 melhorGlobal = ""
 melhorGlobalScore = -1
 
@@ -38,23 +39,14 @@ while generation < genSize:
 
     print(f"Melhor Global: {melhorGlobal} {melhorGlobalScore}")
 
-    bestScore = -1
-    pai2= ""
-
-    for indv in population:
-        if bestScore < indv[1] and indv[0] != pai1:
-            bestScore = indv[1]
-            pai2 = indv[0]
-
-    if len(pai2) == 0:
-        pai2 = pai1
+    pai1 = rouletteSelection(population)
+    pai2 = rouletteSelection(population)
 
     filhos = []
     filhos.append(pai1)
 
     i = 0
     while i < len(population) - 1:
-        print(len(pai1), len(pai2), pai1, pai2)
         filho = crossover(pai1, pai2)
         filho = mutation(filho, genes, mutationRate)
         filhos.append(filho)
