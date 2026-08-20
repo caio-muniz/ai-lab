@@ -8,7 +8,7 @@ from selection import rouletteSelection
 genes = ["A", "B", "C", "D", "E"]
 ideal = "ABCDEABCDE"
 mutationRate = 0.1
-genSize = 100
+genSize = 10
 
 fitnessHistory = []
 generationBestHistoty = []
@@ -90,9 +90,14 @@ print(f"Fitness: {melhorGlobalScore}")
 
 print(f"Geração que o fit 10 foi encontrado: {generationBestHistoty}")
 
-media = sum(generationBestHistoty)/ len(generationBestHistoty)
+media = sum(x for x in generationBestHistoty if x is not None)/ len(generationBestHistoty)
 
 print(f"Media de gerações: {media}")
-print(f"Menor numero de gerações: {min(generationBestHistoty)}")
-print(f"Maior numero de gerações: {max(generationBestHistoty)}")
+
+if media == 0:
+    print("Menor numero de gerações: nao encontrado")
+    print("Maior numero de gerações: nao encontrado")
+else:
+    print(f"Menor numero de gerações: {min(x for x in generationBestHistoty if x is not None)}")
+    print(f"Menor numero de gerações: {max(x for x in generationBestHistoty if x is not None)}")
 
